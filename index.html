@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shahriar Tonmoy | Product Operations Specialist</title>
+<meta name="description" content="Professional portfolio of Shahriar Tonmoy — Product Operations Specialist in fintech and digital platforms." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;background:#0f172a;color:#f1f5f9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#1e293b}
+::-webkit-scrollbar-thumb{background:#2dd4bf;border-radius:3px}
+
+/* ── Animations ── */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-in{opacity:0;transition:opacity .7s ease}
+.fade-in.visible{opacity:1}
+.stagger-1{transition-delay:.1s}
+.stagger-2{transition-delay:.18s}
+.stagger-3{transition-delay:.26s}
+.stagger-4{transition-delay:.34s}
+.stagger-5{transition-delay:.42s}
+.stagger-6{transition-delay:.5s}
+.stagger-7{transition-delay:.58s}
+.stagger-8{transition-delay:.66s}
+
+/* ── Layout ── */
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+section{padding:5rem 0;position:relative}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.9rem 0;background:rgba(15,23,42,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1.05rem;color:#fff;letter-spacing:-.02em}
+.nav-logo span{color:#2dd4bf}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{font-size:.88rem;color:#94a3b8;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:#2dd4bf}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-toggle span{display:block;width:22px;height:2px;background:#94a3b8;border-radius:2px;transition:.3s}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:5rem;background:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(45,212,191,.08) 0%,transparent 70%)}
+.hero-inner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.3rem .85rem;border-radius:999px;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.2);color:#2dd4bf;font-size:.8rem;font-weight:600;margin-bottom:1.5rem}
+.hero-badge-dot{width:8px;height:8px;border-radius:50%;background:#2dd4bf;animation:pulse 2s infinite}
+h1.hero-name{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1.05;margin-bottom:.75rem}
+.hero-subtitle{font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:500;color:#94a3b8;margin-bottom:1.25rem;line-height:1.35}
+.hero-subtitle em{color:#2dd4bf;font-style:normal}
+.hero-desc{color:#64748b;font-size:1rem;max-width:520px;margin-bottom:2rem;line-height:1.75}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn-primary{display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.5rem;border-radius:.5rem;background:#2dd4bf;color:#0f172a;font-weight:700;font-size:.9rem;transition:.2s;border:none;cursor:pointer}
+.btn-primary:hover{background:#5eead4}
+.btn-outline{display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.5rem;border-radius:.5rem;background:transparent;color:#fff;font-weight:600;font-size:.9rem;border:1px solid #334155;transition:.2s}
+.btn-outline:hover{background:#1e293b;border-color:#475569}
+.hero-photo-wrap{position:relative;flex-shrink:0}
+.hero-photo-glow{position:absolute;inset:-8px;border-radius:50%;background:linear-gradient(135deg,#2dd4bf,#3b82f6);filter:blur(20px);opacity:.25}
+.hero-photo-ring{position:relative;padding:3px;border-radius:50%;background:linear-gradient(135deg,#2dd4bf,#3b82f6)}
+.hero-photo-ring img{width:clamp(200px,22vw,310px);height:clamp(200px,22vw,310px);border-radius:50%;object-fit:cover;object-position:top;display:block}
+.hero-photo-badge{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:.45rem 1rem;border-radius:999px;background:#1e293b;border:1px solid #334155;color:#cbd5e1;font-size:.75rem;font-weight:600}
+.scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:#475569;animation:bounce 2s infinite;font-size:.8rem;text-align:center}
+.scroll-indicator svg{margin:0 auto}
+
+/* ── SECTION HEADER ── */
+.section-tag{display:inline-block;color:#2dd4bf;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:#fff;letter-spacing:-.02em;margin-bottom:.75rem}
+.section-desc{color:#64748b;font-size:1rem;max-width:560px;line-height:1.75}
+.section-divider{width:56px;height:3px;background:linear-gradient(90deg,#2dd4bf,#3b82f6);border-radius:2px;margin:.9rem 0 0}
+
+/* ── SHOWCASE ── */
+#showcase{background:#080f1c}
+#showcase::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:70%;height:1px;background:linear-gradient(90deg,transparent,rgba(45,212,191,.3),transparent)}
+.tab-row{display:flex;gap:.75rem;flex-wrap:wrap;margin:2.5rem 0 1.5rem}
+.tab-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid;cursor:default}
+.tab-teal{background:rgba(45,212,191,.08);border-color:rgba(45,212,191,.2);color:#2dd4bf}
+.tab-blue{background:rgba(59,130,246,.08);border-color:rgba(59,130,246,.2);color:#60a5fa}
+.tab-amber{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.2);color:#fbbf24}
+.section-line{flex:1;height:1px;background:#1e293b;align-self:center}
+
+/* Graphics grid */
+.graphics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:3.5rem}
+.graphic-card{position:relative;overflow:hidden;border-radius:.75rem;border:1px solid #1e293b;cursor:pointer;background:#1e293b;transition:.3s}
+.graphic-card:hover{border-color:rgba(45,212,191,.4);transform:translateY(-2px)}
+.graphic-card.featured{grid-column:span 2;grid-row:span 2}
+.graphic-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;display:block}
+.graphic-card:hover img{transform:scale(1.05)}
+.graphic-card .overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,15,28,.9) 0%,transparent 60%);opacity:0;transition:.3s;display:flex;align-items:flex-end;padding:.75rem}
+.graphic-card:hover .overlay{opacity:1}
+.graphic-card .overlay p{color:#fff;font-size:.75rem;font-weight:500;line-height:1.3}
+.graphic-card{aspect-ratio:4/5}
+.graphic-card.featured{aspect-ratio:auto}
+
+/* Videos */
+.videos-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:3.5rem}
+.video-card{border-radius:1rem;overflow:hidden;border:1px solid #1e293b;background:#1e293b;transition:.3s}
+.video-card:hover{border-color:rgba(59,130,246,.35)}
+.video-card video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.video-label{display:flex;align-items:center;gap:.5rem;padding:.65rem 1rem}
+.video-label .dot{width:8px;height:8px;border-radius:50%;background:#60a5fa;animation:pulse 2s infinite}
+.video-label span{color:#94a3b8;font-size:.82rem;font-weight:500}
+
+/* Stats */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.5rem}
+.stat-card{background:#111827;border:1px solid #1e293b;border-radius:.75rem;padding:1.1rem;text-align:center;transition:.3s}
+.stat-card:hover{border-color:rgba(251,191,36,.3)}
+.stat-val{font-size:1.9rem;font-weight:800;color:#fbbf24;line-height:1}
+.stat-name{color:#fff;font-size:.8rem;font-weight:600;margin:.3rem 0 .15rem}
+.stat-sub{color:#475569;font-size:.72rem}
+
+/* Data grid */
+.data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.data-card{border-radius:.75rem;overflow:hidden;border:1px solid #1e293b;cursor:pointer;background:#1e293b;transition:.3s}
+.data-card:hover{border-color:rgba(251,191,36,.35);transform:translateY(-2px)}
+.data-card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;transition:transform .5s}
+.data-card:hover img{transform:scale(1.04)}
+.data-card-label{padding:.65rem .85rem;color:#94a3b8;font-size:.75rem;font-weight:500}
+
+/* ── ABOUT ── */
+#about{background:#0a1120}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:2.5rem}
+.about-text p{color:#94a3b8;line-height:1.85;font-size:.97rem;margin-bottom:1rem}
+.about-info{display:flex;flex-direction:column;gap:.75rem;margin-top:1.75rem}
+.info-row{display:flex;align-items:center;gap:.75rem}
+.info-icon{width:36px;height:36px;border-radius:.5rem;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#2dd4bf;font-size:1rem}
+.info-label{color:#64748b;font-size:.78rem;display:block}
+.info-val{color:#e2e8f0;font-size:.9rem;font-weight:500}
+.about-side{display:flex;flex-direction:column;gap:1.25rem}
+.about-card{background:#111827;border:1px solid #1e293b;border-radius:.9rem;padding:1.4rem;transition:.3s}
+.about-card:hover{border-color:rgba(45,212,191,.2)}
+.about-card-icon{font-size:1.5rem;margin-bottom:.65rem}
+.about-card h3{color:#fff;font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.about-card p{color:#64748b;font-size:.83rem;line-height:1.65}
+
+/* ── SKILLS ── */
+#skills{background:#080f1c}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem;margin-top:2.5rem}
+.skill-chip{padding:.65rem 1rem;border-radius:.6rem;background:#111827;border:1px solid #1e293b;color:#94a3b8;font-size:.85rem;font-weight:500;display:flex;align-items:center;gap:.5rem;transition:.3s}
+.skill-chip:hover{border-color:rgba(45,212,191,.35);color:#2dd4bf;background:rgba(45,212,191,.05)}
+.skill-dot{width:6px;height:6px;border-radius:50%;background:#2dd4bf;flex-shrink:0}
+
+/* ── EXPERIENCE ── */
+#experience{background:#0a1120}
+.timeline{margin-top:2.5rem;position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#2dd4bf,rgba(45,212,191,.1))}
+.timeline-item{position:relative;margin-bottom:2.5rem;padding-left:1.75rem}
+.timeline-dot{position:absolute;left:-2.55rem;top:.3rem;width:14px;height:14px;border-radius:50%;background:#2dd4bf;border:3px solid #0a1120;box-shadow:0 0 0 3px rgba(45,212,191,.2)}
+.exp-card{background:#111827;border:1px solid #1e293b;border-radius:1rem;padding:1.75rem;transition:.3s}
+.exp-card:hover{border-color:rgba(45,212,191,.2)}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:.3rem}
+.exp-role{font-size:1.1rem;font-weight:700;color:#fff}
+.exp-period{font-size:.78rem;font-weight:600;color:#2dd4bf;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.2);padding:.2rem .65rem;border-radius:999px;white-space:nowrap}
+.exp-company{color:#64748b;font-size:.88rem;margin-bottom:1rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.exp-bullets li{display:flex;gap:.6rem;color:#94a3b8;font-size:.88rem;line-height:1.65}
+.exp-bullets li::before{content:'▸';color:#2dd4bf;flex-shrink:0;margin-top:.05rem}
+
+/* ── EDUCATION ── */
+#education{background:#080f1c}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:2.5rem}
+.edu-card{background:#111827;border:1px solid #1e293b;border-radius:.9rem;padding:1.4rem;transition:.3s}
+.edu-card:hover{border-color:rgba(45,212,191,.2)}
+.edu-year{font-size:.75rem;color:#2dd4bf;font-weight:600;margin-bottom:.4rem}
+.edu-degree{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+.edu-school{font-size:.83rem;color:#64748b}
+
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem;margin-top:1.25rem}
+.cert-item{background:#111827;border:1px solid #1e293b;border-radius:.75rem;padding:1rem 1.2rem;display:flex;gap:.7rem;align-items:flex-start;transition:.3s}
+.cert-item:hover{border-color:rgba(45,212,191,.2)}
+.cert-icon{color:#2dd4bf;font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
+.cert-name{font-size:.85rem;font-weight:600;color:#e2e8f0}
+.cert-org{font-size:.75rem;color:#475569}
+
+.sub-section-title{font-size:1.1rem;font-weight:700;color:#fff;margin:2.5rem 0 1rem;display:flex;align-items:center;gap:.6rem}
+.sub-section-title::after{content:'';flex:1;height:1px;background:#1e293b}
+
+.lang-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.lang-chip{padding:.5rem 1.1rem;border-radius:.5rem;background:#111827;border:1px solid #1e293b;font-size:.85rem;font-weight:500;color:#94a3b8;display:flex;align-items:center;gap:.5rem;transition:.3s}
+.lang-chip:hover{border-color:rgba(45,212,191,.2);color:#2dd4bf}
+
+/* ── CONTACT ── */
+#contact{background:#0a1120}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem;align-items:start}
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.contact-link{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.25rem;background:#111827;border:1px solid #1e293b;border-radius:.85rem;color:#94a3b8;font-size:.9rem;font-weight:500;transition:.3s}
+.contact-link:hover{border-color:rgba(45,212,191,.3);color:#2dd4bf;background:rgba(45,212,191,.04)}
+.contact-link-icon{width:40px;height:40px;border-radius:.55rem;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.refs-grid{display:flex;flex-direction:column;gap:1rem}
+.ref-card{background:#111827;border:1px solid #1e293b;border-radius:.85rem;padding:1.2rem 1.4rem;transition:.3s}
+.ref-card:hover{border-color:rgba(45,212,191,.2)}
+.ref-name{font-weight:700;color:#fff;font-size:.95rem;margin-bottom:.25rem}
+.ref-title{font-size:.8rem;color:#64748b;margin-bottom:.5rem}
+.ref-email{font-size:.82rem;color:#2dd4bf}
+
+/* ── FOOTER ── */
+footer{background:#080f1c;border-top:1px solid #1e293b;padding:1.75rem 0;text-align:center;color:#334155;font-size:.82rem}
+footer span{color:#2dd4bf}
+
+/* ── LIGHTBOX ── */
+.lightbox-overlay{position:fixed;inset:0;z-index:1000;background:rgba(4,9,20,.96);display:none;align-items:center;justify-content:center;padding:1rem}
+.lightbox-overlay.open{display:flex}
+.lightbox-inner{position:relative;max-width:860px;width:100%}
+.lightbox-inner img{width:100%;max-height:82vh;object-fit:contain;border-radius:.75rem;display:block}
+.lightbox-caption{text-align:center;color:#94a3b8;font-size:.82rem;margin-top:.65rem}
+.lightbox-close{position:absolute;top:-14px;right:-14px;width:34px;height:34px;border-radius:50%;background:#1e293b;border:1px solid #334155;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:.2s;z-index:1}
+.lightbox-close:hover{background:#ef4444}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#1e293b;border:1px solid #334155;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.lightbox-nav:hover{background:#2dd4bf;color:#0f172a}
+.lightbox-prev{left:-50px}
+.lightbox-next{right:-50px}
+.lightbox-counter{position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);color:#475569;font-size:.75rem}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero-photo-wrap{justify-self:center}
+  .hero-desc{margin:0 auto 2rem}
+  .hero-btns{justify-content:center}
+  .about-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .graphics-grid{grid-template-columns:repeat(2,1fr)}
+  .graphic-card.featured{grid-column:span 2}
+  .videos-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .data-grid{grid-template-columns:1fr 1fr}
+  .edu-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(8,15,28,.98);border-bottom:1px solid #1e293b;padding:1rem 1.5rem;gap:1rem}
+  .lightbox-prev{left:-12px}
+  .lightbox-next{right:-12px}
+}
+@media(max-width:560px){
+  .graphics-grid{grid-template-columns:1fr 1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .data-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <div class="nav-logo">Shahriar <span>Tonmoy</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#showcase">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner fade-up">
+      <div>
+        <div class="hero-badge"><span class="hero-badge-dot"></span>Available for new opportunities</div>
+        <h1 class="hero-name">Shahriar Tonmoy</h1>
+        <p class="hero-subtitle">Bridging tech and business through <em>precision operations</em>.</p>
+        <p class="hero-desc">Product Operations Specialist with a background in fintech, digital platforms, and telecom engineering. I build structured workflows and drive data-backed growth.</p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="#contact">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            Get in touch
+          </a>
+          <a class="btn-outline" href="https://www.linkedin.com/in/shahriartonmoy" target="_blank" rel="noopener">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn Profile
+          </a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-glow"></div>
+        <div class="hero-photo-ring">
+          <img src="images/profile.jpg" alt="Shahriar Tonmoy" />
+        </div>
+        <div class="hero-photo-badge">Product Operation Specialist</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section id="showcase">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-tag">Creative Work</div>
+      <h2 class="section-title">Portfolio Showcase</h2>
+      <p class="section-desc">Campaign graphics, videos, and real performance data from campaigns I've managed.</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- Graphics -->
+    <div class="tab-row fade-up">
+      <div class="tab-pill tab-teal">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 9 4-4 4 4 5-5 5 5"/></svg>
+        Campaign Graphics
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="graphics-grid" id="graphicsGrid">
+      <div class="graphic-card featured fade-in stagger-1" onclick="openLb('graphics',0)">
+        <img src="images/boca-pharmacy.jpg" alt="Boca Pharmacy Group" loading="lazy" />
+        <div class="overlay"><p>Boca Pharmacy Group – Home Delivery Campaign</p></div>
+      </div>
+      <div class="graphic-card fade-in stagger-2" onclick="openLb('graphics',1)">
+        <img src="images/graphic-1.jpg" alt="ShopUp" loading="lazy" />
+        <div class="overlay"><p>ShopUp – Telco Distribution Campaign</p></div>
+      </div>
+      <div class="graphic-card fade-in stagger-3" onclick="openLb('graphics',2)">
+        <img src="images/graphic-2.jpg" alt="ReplenaHealth" loading="lazy" />
+        <div class="overlay"><p>ReplenaHealth – Product Ad</p></div>
+      </div>
+      <div class="graphic-card fade-in stagger-4" onclick="openLb('graphics',3)">
+        <img src="images/graphic-3.jpg" alt="ReplenaHealth Brand" loading="lazy" />
+        <div class="overlay"><p>ReplenaHealth – Brand Awareness</p></div>
+      </div>
+      <div class="graphic-card fade-in stagger-5" onclick="openLb('graphics',4)">
+        <img src="images/graphic-4.jpg" alt="GrowFarmer" loading="lazy" />
+        <div class="overlay"><p>GrowFarmer – App Launch</p></div>
+      </div>
+      <div class="graphic-card fade-in stagger-6" onclick="openLb('graphics',5)">
+        <img src="images/graphic-5.jpg" alt="GrowFarmer Market" loading="lazy" />
+        <div class="overlay"><p>GrowFarmer – Market Campaign</p></div>
+      </div>
+      <div class="graphic-card fade-in stagger-7" onclick="openLb('graphics',6)">
+        <img src="images/graphic-6.jpg" alt="TickiFly eSIM" loading="lazy" />
+        <div class="overlay"><p>TickiFly – eSIM Campaign</p></div>
+      </div>
+      <div class="graphic-card fade-in stagger-8" onclick="openLb('graphics',7)">
+        <img src="images/graphic-7.jpg" alt="TickiFly Travel" loading="lazy" />
+        <div class="overlay"><p>TickiFly – Travel Promotion</p></div>
+      </div>
+    </div>
+
+    <!-- Videos -->
+    <div class="tab-row fade-up">
+      <div class="tab-pill tab-blue">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Campaign Videos
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="videos-grid fade-up">
+      <div class="video-card">
+        <video src="videos/video1.mp4" controls preload="metadata"></video>
+        <div class="video-label"><span class="dot"></span><span>Campaign Video 1</span></div>
+      </div>
+      <div class="video-card">
+        <video src="videos/video2.mp4" controls preload="metadata"></video>
+        <div class="video-label"><span class="dot"></span><span>Campaign Video 2</span></div>
+      </div>
+    </div>
+
+    <!-- Data -->
+    <div class="tab-row fade-up">
+      <div class="tab-pill tab-amber">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Real Performance Data
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="stats-row fade-up">
+      <div class="stat-card"><div class="stat-val">20.1M</div><div class="stat-name">Total Views</div><div class="stat-sub">+209% growth</div></div>
+      <div class="stat-card"><div class="stat-val">26.1M</div><div class="stat-name">Impressions</div><div class="stat-sub">Across campaigns</div></div>
+      <div class="stat-card"><div class="stat-val">54K</div><div class="stat-name">App Downloads</div><div class="stat-sub">$2,294 ad spend</div></div>
+      <div class="stat-card"><div class="stat-val">6.2M</div><div class="stat-name">Total Reach</div><div class="stat-sub">Across 100 campaigns</div></div>
+    </div>
+    <div class="data-grid fade-up">
+      <div class="data-card" onclick="openLb('data',0)">
+        <img src="images/data-1.jpg" alt="Meta Insights" loading="lazy" />
+        <div class="data-card-label">Meta Business Insights – 20.1M Views, 4.8M Reach</div>
+      </div>
+      <div class="data-card" onclick="openLb('data',1)">
+        <img src="images/data-2.jpg" alt="Campaign Performance" loading="lazy" />
+        <div class="data-card-label">Campaign Performance – 26.1M Impressions, 6.2M Reach</div>
+      </div>
+      <div class="data-card" onclick="openLb('data',2)">
+        <img src="images/data-3.jpg" alt="App Installs" loading="lazy" />
+        <div class="data-card-label">App Install Campaigns – 54K Downloads, $2,294 Spend</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-tag">About Me</div>
+      <h2 class="section-title">Career Objective</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <p>Detail-oriented fintech &amp; digital platform operations professional with experience in application performance monitoring, error tracking, cross-functional coordination, and data-driven performance analysis.</p>
+        <p>Proven ability to monitor system performance, report and escalate technical issues, follow up with engineering teams, and ensure timely resolution while maintaining structured documentation and reporting.</p>
+        <p>Seeking to contribute strong analytical, organizational &amp; monitoring expertise to support website performance optimization and operational excellence.</p>
+        <div class="about-info">
+          <div class="info-row">
+            <div class="info-icon">📍</div>
+            <div><span class="info-label">Location</span><span class="info-val">33/B-C, Ahmedbagh, Dhaka-1214</span></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📧</div>
+            <div><span class="info-label">Email</span><a href="mailto:shahriartonmoy.ete@gmail.com" class="info-val" style="color:#2dd4bf">shahriartonmoy.ete@gmail.com</a></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📞</div>
+            <div><span class="info-label">Phone</span><span class="info-val">+880 1767856665</span></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🔗</div>
+            <div><span class="info-label">LinkedIn</span><a href="https://www.linkedin.com/in/shahriartonmoy" target="_blank" class="info-val" style="color:#2dd4bf">linkedin.com/in/shahriartonmoy</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-side fade-up">
+        <div class="about-card">
+          <div class="about-card-icon">📊</div>
+          <h3>Data-Driven Operations</h3>
+          <p>Analyzing user interaction trends and campaign performance metrics to identify growth opportunities and optimize business outcomes.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🌏</div>
+          <h3>Cross-Regional Collaboration</h3>
+          <p>Coordinating with teams across South Asia, Africa, and China to localize digital strategies and align product roadmaps.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🚀</div>
+          <h3>Platform Growth</h3>
+          <p>Grew platform engagement by 120%+ through content curation, gamification strategies, and audience segmentation initiatives.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-tag">Expertise</div>
+      <h2 class="section-title">Key Competencies</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-chip fade-up stagger-1"><span class="skill-dot"></span>Application Performance Monitoring</div>
+      <div class="skill-chip fade-up stagger-2"><span class="skill-dot"></span>Workflow &amp; Time Management</div>
+      <div class="skill-chip fade-up stagger-3"><span class="skill-dot"></span>Cross-Functional Coordination</div>
+      <div class="skill-chip fade-up stagger-4"><span class="skill-dot"></span>Business Communication &amp; Reporting</div>
+      <div class="skill-chip fade-up stagger-5"><span class="skill-dot"></span>Project Coordination &amp; Task Execution</div>
+      <div class="skill-chip fade-up stagger-6"><span class="skill-dot"></span>Fintech Product Operations</div>
+      <div class="skill-chip fade-up stagger-7"><span class="skill-dot"></span>Google Sheets / Microsoft Excel</div>
+      <div class="skill-chip fade-up stagger-8"><span class="skill-dot"></span>Data Analytics &amp; Insight Generation</div>
+      <div class="skill-chip fade-up stagger-1"><span class="skill-dot"></span>Data Reporting &amp; Quality Assurance</div>
+      <div class="skill-chip fade-up stagger-2"><span class="skill-dot"></span>Attention to Detail</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-tag">Career</div>
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div class="exp-role">Product Operation Specialist – Mobile Internet Department</div>
+            <div class="exp-period">Sep 2024 – Present</div>
+          </div>
+          <div class="exp-company">Transsion &nbsp;·&nbsp; Dhaka, Bangladesh</div>
+          <ul class="exp-bullets">
+            <li>Managed product and business operations on multiple digital platforms serving South Asia and Africa regions</li>
+            <li>Defined and executed go-to-market strategies, aligning product features with user expectations and local market dynamics</li>
+            <li>Oversee operational workflows, monitor performance indicators, and coordinate cross-functional teams (marketing, sales, content, tech)</li>
+            <li>Collaborate closely with Chinese product and technical teams to localize digital strategies</li>
+            <li>Enhanced platform stickiness through content curation, gamification strategies, and audience segmentation — improved engagement metrics by over 120%</li>
+            <li>Manage end-to-end campaign operations including A/B testing, performance monitoring, and reporting to senior leadership</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div class="exp-role">Lead Operations &amp; Retail Engagement</div>
+            <div class="exp-period">Feb 2023 – Sep 2024</div>
+          </div>
+          <div class="exp-company">Jaipa International Trading &nbsp;·&nbsp; Dhaka, Bangladesh</div>
+          <ul class="exp-bullets">
+            <li>Oversaw operational workflows, ensuring clear reporting and structured execution across supply chain and retail partners</li>
+            <li>Strengthened client relationships and negotiated contracts with vendors and stakeholders to optimize procurement strategies</li>
+            <li>Implemented streamlined distribution channels, facilitating efficient product delivery to retail partners</li>
+            <li>Introduced innovative engagement strategies, enhancing partnerships with retail stakeholders and improving collaboration and sales outcomes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-tag">Academic Background</div>
+      <h2 class="section-title">Education</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="edu-grid fade-up">
+      <div class="edu-card">
+        <div class="edu-year">2018 – 2023</div>
+        <div class="edu-degree">B.Sc. in Electronic &amp; Telecommunication Engineering</div>
+        <div class="edu-school">East West University</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2015 – 2017</div>
+        <div class="edu-degree">Higher Secondary Certificate (Science)</div>
+        <div class="edu-school">Tejgaon College</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2014 – 2015</div>
+        <div class="edu-degree">Secondary School Certificate (Science)</div>
+        <div class="edu-school">Motijheel Model High School &amp; College</div>
+      </div>
+    </div>
+
+    <div class="sub-section-title fade-up">Certifications</div>
+    <div class="certs-grid fade-up">
+      <div class="cert-item"><span class="cert-icon">🏅</span><div><div class="cert-name">Diploma in Operations Management</div><div class="cert-org">Alison &nbsp;·&nbsp; 2023</div></div></div>
+      <div class="cert-item"><span class="cert-icon">🏅</span><div><div class="cert-name">Agile Project Management</div><div class="cert-org">Alison &nbsp;·&nbsp; 2025</div></div></div>
+    </div>
+
+    <div class="sub-section-title fade-up">Seminars &amp; Conferences</div>
+    <div class="certs-grid fade-up">
+      <div class="cert-item"><span class="cert-icon">🎤</span><div><div class="cert-name">Internet Engagement &amp; Digital Insights</div><div class="cert-org">IUBAT &nbsp;·&nbsp; 2024</div></div></div>
+      <div class="cert-item"><span class="cert-icon">🎤</span><div><div class="cert-name">The Future of AI in Business &amp; Consumer Markets</div><div class="cert-org">East West University &nbsp;·&nbsp; 2022</div></div></div>
+    </div>
+
+    <div class="sub-section-title fade-up">Languages</div>
+    <div class="lang-row fade-up">
+      <div class="lang-chip">🌐 English <span style="color:#475569;font-size:.75rem;margin-left:.25rem">Fluent</span></div>
+      <div class="lang-chip">🌐 Bangla <span style="color:#475569;font-size:.75rem;margin-left:.25rem">Native</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Contact</h2>
+      <p class="section-desc">Open to new opportunities and collaborations. Feel free to reach out.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-links fade-up">
+        <a class="contact-link" href="mailto:shahriartonmoy.ete@gmail.com">
+          <div class="contact-link-icon">📧</div>
+          <div><div style="color:#fff;font-weight:600;font-size:.85rem;margin-bottom:.15rem">Email</div>shahriartonmoy.ete@gmail.com</div>
+        </a>
+        <a class="contact-link" href="tel:+8801767856665">
+          <div class="contact-link-icon">📞</div>
+          <div><div style="color:#fff;font-weight:600;font-size:.85rem;margin-bottom:.15rem">Phone</div>+880 1767856665</div>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/shahriartonmoy" target="_blank" rel="noopener">
+          <div class="contact-link-icon">🔗</div>
+          <div><div style="color:#fff;font-weight:600;font-size:.85rem;margin-bottom:.15rem">LinkedIn</div>linkedin.com/in/shahriartonmoy</div>
+        </a>
+        <div class="contact-link" style="cursor:default">
+          <div class="contact-link-icon">📍</div>
+          <div><div style="color:#fff;font-weight:600;font-size:.85rem;margin-bottom:.15rem">Location</div>33/B-C, Ahmedbagh, Dhaka-1214</div>
+        </div>
+      </div>
+      <div class="refs-grid fade-up">
+        <div style="color:#94a3b8;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">References</div>
+        <div class="ref-card">
+          <div class="ref-name">Md. Nazmul Huq Titu</div>
+          <div class="ref-title">Deputy Regional Commissioner &nbsp;·&nbsp; Bangladesh Scouts, Dhaka</div>
+          <div class="ref-email">nazmulhuq7@gmail.com</div>
+        </div>
+        <div class="ref-card">
+          <div class="ref-name">Dr. Sarwar Jahan</div>
+          <div class="ref-title">Associate Professor &nbsp;·&nbsp; East West University</div>
+          <div class="ref-email">sjahan@ewubd.edu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>Designed &amp; built for <span>Shahriar Tonmoy</span> &nbsp;·&nbsp; Product Operations Specialist &nbsp;·&nbsp; Dhaka, Bangladesh</p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLb(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <button class="lightbox-nav lightbox-prev" onclick="lbNav(-1)">&#8249;</button>
+    <button class="lightbox-nav lightbox-next" onclick="lbNav(1)">&#8250;</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lightbox-caption" id="lbCaption"></div>
+    <div class="lightbox-counter" id="lbCounter"></div>
+  </div>
+</div>
+
+<script>
+// ── Nav toggle ──
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+
+// ── Scroll animations ──
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up,.fade-in').forEach(el=>observer.observe(el));
+
+// ── Lightbox data ──
+const lbData={
+  graphics:[
+    {src:'images/boca-pharmacy.jpg',cap:'Boca Pharmacy Group – Home Delivery Campaign'},
+    {src:'images/graphic-1.jpg',cap:'ShopUp – Telco Distribution Campaign'},
+    {src:'images/graphic-2.jpg',cap:'ReplenaHealth – Product Ad'},
+    {src:'images/graphic-3.jpg',cap:'ReplenaHealth – Brand Awareness'},
+    {src:'images/graphic-4.jpg',cap:'GrowFarmer – App Launch'},
+    {src:'images/graphic-5.jpg',cap:'GrowFarmer – Market Campaign'},
+    {src:'images/graphic-6.jpg',cap:'TickiFly – eSIM Campaign'},
+    {src:'images/graphic-7.jpg',cap:'TickiFly – Travel Promotion'},
+  ],
+  data:[
+    {src:'images/data-1.jpg',cap:'Meta Business Insights – 20.1M Views, 4.8M Reach'},
+    {src:'images/data-2.jpg',cap:'Campaign Performance – 26.1M Impressions, 6.2M Reach'},
+    {src:'images/data-3.jpg',cap:'App Install Campaigns – 54K Downloads, $2,294 Spend'},
+  ]
+};
+let currentSet=[],currentIdx=0;
+
+function openLb(set,idx){
+  currentSet=lbData[set];currentIdx=idx;
+  renderLb();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function renderLb(){
+  const item=currentSet[currentIdx];
+  document.getElementById('lbImg').src=item.src;
+  document.getElementById('lbCaption').textContent=item.cap;
+  document.getElementById('lbCounter').textContent=(currentIdx+1)+' / '+currentSet.length;
+}
+function lbNav(dir){currentIdx=(currentIdx+dir+currentSet.length)%currentSet.length;renderLb()}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow=''}
+function closeLb(e){if(e.target===document.getElementById('lightbox'))closeLightbox()}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lightbox').classList.contains('open'))return;
+  if(e.key==='ArrowLeft')lbNav(-1);
+  if(e.key==='ArrowRight')lbNav(1);
+  if(e.key==='Escape')closeLightbox();
+});
+
+// ── Hero entry animation ──
+window.addEventListener('load',()=>{
+  document.querySelector('.hero-inner').classList.add('visible');
+});
+</script>
+</body>
+</html>
